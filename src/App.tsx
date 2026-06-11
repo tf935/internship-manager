@@ -7,7 +7,12 @@ function App() {
     if(company.trim()==="")return;
     setCompanies([...comapnies,company]);
     setCompany("");
-  }
+  };
+  const deleteCompany = (indexToDelete:number)=>{
+    setCompanies(
+      comapnies.filter((_,index)=>index !== indexToDelete)
+    );
+  };
   return (
     <div>
       <h1>インターン管理アプリ</h1>
@@ -21,10 +26,15 @@ function App() {
 
       <button onClick={addCompany}>追加</button>
       <ul>
-        {comapnies.map((item,index)=>(<li key={index}>{item}</li>))}
+        {comapnies.map((item,index)=>(
+          <li key={index}>{item}
+          <button onClick={()=>deleteCompany(index)}>
+            削除
+          </button>
+          </li>))}
       </ul>
     </div>
   );
-}
+};
 
 export default App;
