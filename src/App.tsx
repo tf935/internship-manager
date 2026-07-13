@@ -1,40 +1,74 @@
-import {useState} from "react"
+import "./App.css";
+import { useEffect, useState } from "react";
+import MyCalendar from "./components/Calendar";
+import type { Company } from "./types";
+import CompanyForm from "./components/CompanyForm";
+import CompanyList from "./components/CompanyList"; // 追加
 
 function App() {
-  const[company,setCompany] =useState("");
-  const[comapnies,setCompanies]=useState<string[]>([]);
-  const addCompany = ( )=>{
-    if(company.trim()==="")return;
-    setCompanies([...comapnies,company]);
-    setCompany("");
+  const [companies, setCompanies] = useState<Company[]>(() => {
+    const saved = localStorage.getItem("companies");
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("companies", JSON.stringify(companies));
+  }, [companies]);
+
+  const handleAddCompany = (name: string, deadline: string, mypageurl: string) => {
+    if (name.trim() === "") return;
+    setCompanies([
+      ...companies,
+      {
+        id: crypto.randomUUID(),
+        name,
+        status: "未応募",
+        deadline,
+        mypageurl,
+      },
+    ]);
   };
-  const deleteCompany = (indexToDelete:number)=>{
+
+  const deleteCompany = (idToDelete: string) => {
+    setCompanies(companies.filter((company) => company.id !== idToDelete));
+  };
+
+  const updateStatus = (idToUpdate: string, newStatus: string) => {
     setCompanies(
-      comapnies.filter((_,index)=>index !== indexToDelete)
+      companies.map((company) =>
+        company.id === idToUpdate ? { ...company, status: newStatus } : company
+      )
     );
   };
+
+  const updateDeadline = (idToUpdate: string, newDeadline: string) => {
+    setCompanies(
+      companies.map((company) =>
+        company.id === idToUpdate ? { ...company, deadline: newDeadline } : company
+      )
+    );
+  };
+
   return (
-    <div>
-      <h1>インターン管理アプリ</h1>
-
-      <input
-        type="text"
-        placeholder="企業名を入力"
-        value={company}
-        onChange={(e) => setCompany(e.target.value)}
-      />
-
-      <button onClick={addCompany}>追加</button>
-      <ul>
-        {comapnies.map((item,index)=>(
-          <li key={index}>{item}
-          <button onClick={()=>deleteCompany(index)}>
-            削除
-          </button>
-          </li>))}
-      </ul>
-    </div>
+    <>
+      <h2 className="title">インターン管理アプリ</h2>
+      <div className="app-container">
+        <main className="main-content">
+          <CompanyForm onAdd={handleAddCompany} />
+          
+          <CompanyList
+            companies={companies}
+            onDelete={deleteCompany}
+            onUpdateStatus={updateStatus}
+            onUpdateDeadline={updateDeadline}
+          />
+        </main>
+        <aside className="calendar-sidebar">
+          <MyCalendar />
+        </aside>
+      </div>
+    </>
   );
-};
+}
 
 export default App;
