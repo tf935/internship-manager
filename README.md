@@ -1,4 +1,4 @@
-# Job Schedule Manager
+# Internship Manager
 
 ## 概要
 インターンや選考の日程管理を効率化することを目的として開発しているWebアプリケーションです。
