@@ -1,73 +1,35 @@
-# React + TypeScript + Vite
+# Job Schedule Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 概要
+インターンや選考の日程管理を効率化することを目的として開発しているWebアプリケーションです。
+複数企業の締切日やマイページ情報を一元管理し、自分なりに管理しやすい形に実装しています。
 
-Currently, two official plugins are available:
+## 開発背景
+企業ごとに締切日やマイページが分散しており、管理に手間がかかると感じまし、本アプリの開発を始めました。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 実装済み機能
 
-## React Compiler
+* 企業名の登録
+* 締切日の登録
+* マイページURLの登録
+* 登録情報の一覧表示
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 実装予定機能
 
-## Expanding the ESLint configuration
+* カレンダーとの連携
+* ES内容を記録するメモ機能
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 使用技術
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+* React
+* TypeScript
+* HTML
+* CSS
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## アピールポイント
+将来的な機能追加を見据え、画面や機能ごとにコンポーネントを分割して実装しています。
+初学者ではありますが、動作することだけでなく、今後の保守性や拡張性も意識しながら開発を進めています。
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 開発状況
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+現在も継続して開発中です。
