@@ -64,7 +64,7 @@ function App() {
           />
         </main>
         <aside className="calendar-sidebar">
-          <MyCalendar />
+          <MyCalendar companies={companies}/>
         </aside>
       </div>
     </>
