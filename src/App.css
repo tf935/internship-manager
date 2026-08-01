@@ -144,3 +144,7 @@ select, input[type="date"] {
   background:none;
   border:none;
 }
+/*カレンダーに〆切表示。*/
+.calendar-event{
+  color: red;
+}
